@@ -159,7 +159,7 @@ h2{font-size:15px;margin:0}
 /* tray */
 .trayhead{display:flex;gap:12px;align-items:baseline;margin:0 20px 8px}
 .trayhead span{color:var(--mute);font-size:12px}
-.tray{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:10px;overflow-x:auto;margin:0 20px 50px;align-items:stretch}
+.tray:not(.card){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:10px;overflow-x:auto;margin:0 20px 50px;align-items:stretch}
 .tcol{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:160px;display:flex;flex-direction:column}
 .thead{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-weight:700;border-radius:5px 5px 0 0}
 .tbody{padding:8px;display:flex;flex-direction:column;gap:7px;flex:1}
@@ -217,7 +217,7 @@ h2{font-size:15px;margin:0}
   .top h1{font-size:16px}
   .ctl label{display:none}
   .calwrap,.owes,.summary{margin-left:8px;margin-right:8px}
-  .trayhead,.tray{margin-left:8px;margin-right:8px}
+  .trayhead,.tray:not(.card){margin-left:8px;margin-right:8px}
   .bar2{padding:8px 8px}
   .adds{display:none}
   .owes{padding:10px}
@@ -752,10 +752,10 @@ function tray() {
 function render() {
   if (!READY) return;
   needRender = false; syncHotels();
-  const keep = ['.calwrap', '.tray'].map(s => { const el = document.querySelector(s); return el ? el.scrollLeft : 0; });
+  const keep = ['.calwrap', '.tray:not(.card)'].map(s => { const el = document.querySelector(s); return el ? el.scrollLeft : 0; });
   const [sm, ow] = summary();
   $('app').innerHTML = topbar() + calendar() + sm + expensesHTML() + settleHTML() + tray() + ow + '<button class="fab" data-act="addexp" aria-label="Log expense">+ Expense</button>';
-  ['.calwrap', '.tray'].forEach((s, i) => { const el = document.querySelector(s); if (el) el.scrollLeft = keep[i]; });
+  ['.calwrap', '.tray:not(.card)'].forEach((s, i) => { const el = document.querySelector(s); if (el) el.scrollLeft = keep[i]; });
   setStatus();
 }
 
