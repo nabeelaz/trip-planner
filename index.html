@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thailand trip</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f6f6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Thailand trip">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f3f1; --panel:#fff; --ink:#202124; --mute:#6b6f76; --line:#dcdcd6; --head:#f1f1ef;
+  --accent:#1f6f6b; --warn:#b3261e;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:14px/1.4 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,select,input,textarea{font:inherit;color:inherit}
+h1{font-size:18px;margin:0}
+h2{font-size:15px;margin:0}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.top .sub{color:var(--mute);font-size:12px;margin-top:2px}
+.spacer{flex:1}
+.ctl{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}
+.ctl select{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 12px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 11px;cursor:pointer}
+.btn:hover{background:var(--head)}
+.btn.sm{padding:3px 9px;font-size:12px}
+.btn.xs{padding:0 7px;font-size:13px;line-height:20px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--warn);border-color:#e7c4c1}
+.bar2{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px 20px}
+.layers,.adds{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adds{color:var(--mute);font-size:12px}
+.chip{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:6px;background:#fff;cursor:pointer;user-select:none}
+.chip input{margin:0}
+
+/* calendar */
+.calwrap{overflow-x:auto;margin:0 20px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.calwrap>.cal{display:grid;grid-template-columns:80px repeat(11,var(--dayw,150px));width:max-content}
+.lab{font-style:italic;font-weight:600;padding:6px 8px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.lab.bold{font-style:normal;font-weight:700}
+.citybar{font-weight:700;font-size:15px;text-align:center;padding:8px 6px;border-left:2px solid #fff}
+.cnt{font-style:italic;text-align:center;padding:5px;border-bottom:1px solid var(--line)}
+.hotelrow{grid-row:4;grid-column:2/-1;display:grid;grid-template-columns:repeat(11,1fr);grid-auto-rows:minmax(62px,auto);background:var(--head);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.night{border-left:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;padding:4px;color:#b9bbbf;font-size:11px;z-index:1}
+.night.empty{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(179,38,30,.05) 8px 16px)}
+.night.empty::after{content:"no hotel"}
+.night.out::after{content:"check-out";color:#9a9da3}
+.hotelrow.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.dayhead{padding:10px 8px 6px;text-align:center;border-left:1px solid var(--line);border-bottom:4px solid var(--cc);background:#fff}
+.dayhead .dt{font-weight:700}
+.dayhead .wd{font-style:italic;color:var(--mute);font-size:12px}
+.dayhead select{margin-top:5px;width:100%;border:1px solid var(--line);border-radius:5px;padding:2px 4px;font-size:12px;background:#fff}
+.untimed{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;min-height:34px;display:flex;flex-direction:column;gap:4px}
+.untimed .card{font-size:12px}
+.tgrid{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(to bottom,transparent calc(var(--hh) - 1px),#e6e6e1 0);background-size:100% var(--hh)}
+.hours{position:relative;color:var(--mute);font-size:11px}
+.hours span{position:absolute;right:6px}
+.untimed.over,.tgrid.over,.tcol.over{background-color:#e9f4f3;outline:2px dashed var(--accent);outline-offset:-2px}
+.card.ev{position:absolute;overflow:hidden;padding:3px 5px;font-size:11.5px;line-height:1.25;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.card.ev:hover{z-index:8;overflow:visible;height:auto!important;min-height:var(--evh);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.ev-t{font-weight:600;word-break:break-word}
+.ev-m,.ev-x{color:var(--mute);font-size:11px}
+.ev-p{font-size:11px}
+.ev .c-link{font-size:11px}
+.frow{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;min-height:34px;display:flex;flex-direction:column;gap:4px;background:#f7fbfc}
+.crow{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 4px;min-height:26px;display:flex;flex-direction:column;gap:3px;background:#faf8fd}
+.cio{font-size:11px;border-radius:4px;padding:2px 5px;cursor:pointer;border-left:3px solid #6d5a9e;background:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cio.out{border-left-color:#b9aed6;color:var(--mute)}
+.maplink{font-size:11px;font-weight:500;color:var(--accent);text-decoration:none;margin-left:4px}
+.maplink:hover{text-decoration:underline}
+.c-pr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:3px}
+.c-pr .c-price{margin-top:0}
+.st{font-size:10.5px;border-radius:9px;padding:0 7px;cursor:pointer;white-space:nowrap;user-select:none;border:1px solid transparent}
+.st-approved{background:#e3eefb;color:#1d4f8a;border-color:#b8d1f0}
+.st-booked{background:#efe6fb;color:#5b2aa6;border-color:#d4bff1}
+.st-paid{background:#dff3e4;color:#146c35;border-color:#aedbbb}
+.st-cancelled{background:#fbe4e2;color:#a3231b;border-color:#efb9b5}
+.st.none{opacity:0;border:1px dashed var(--line);color:var(--mute)}
+.card:hover .st.none{opacity:1}
+.card.cancelled{opacity:.55}
+.card.cancelled .c-title,.card.cancelled .ev-t{text-decoration:line-through}
+.card.ev .st{font-size:10px;padding:0 5px}
+.owes{margin:0 20px 18px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.owes table{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}
+.owes th,.owes td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.owes th:first-child,.owes td:first-child{text-align:left}
+.owes th{font-weight:600;color:var(--mute);font-size:12px}
+.owes tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.owes .neg{color:var(--warn)} .owes .pos{color:#146c35}
+.citybar .cn{font-weight:700;font-size:15px}
+.citybar .cs{font-weight:500;font-size:11.5px;color:#4a4a45;margin-top:1px}
+.hotelcell{border-left:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--head);padding:5px;display:flex;flex-direction:column;gap:5px;min-height:70px;justify-content:center}
+.hslot{display:flex;align-items:center;padding:4px;z-index:2;min-width:0}
+.hslot .card{width:100%;max-width:300px}
+.hotelrow .addhotel{margin:5px;z-index:2}
+.card.hotel .c-meta{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center}
+.addhotel{border:1px dashed #b4b4ac;background:transparent;border-radius:6px;color:var(--mute);cursor:pointer;padding:12px 6px;font-size:12px}
+.addhotel:hover{background:#fff}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer}
+.menu summary::-webkit-details-marker{display:none}
+.pop{position:absolute;right:0;top:36px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:200px;z-index:40}
+.pop .btn{text-align:left}
+.c-note{font-size:11px;color:var(--mute);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btag{font-size:10.5px;color:#6d5a9e}
+.bundle{border:1px dashed #a9a9a0;border-radius:7px;padding:6px;background:#fbfbf8;display:flex;flex-direction:column;gap:6px}
+.bhead{font-weight:600;font-size:12.5px;cursor:grab;display:flex;justify-content:space-between;gap:6px}
+.bmeta{font-weight:400;color:var(--mute);font-size:11.5px}
+.bnote{font-size:11px;color:var(--mute);margin-top:-4px}
+.c-img{display:block;width:calc(100% + 16px);margin:-6px -8px 6px;height:84px;object-fit:cover;border-radius:4px 4px 0 0;background:var(--head)}
+.cio-line{position:absolute;left:0;right:0;height:0;border-top:2px solid #6d5a9e;z-index:7;pointer-events:none}
+.cio-line.out{border-top-style:dashed}
+.cio-tag{pointer-events:auto;position:absolute;left:0;top:0;max-width:100%;font-size:10.5px;line-height:15px;background:#6d5a9e;color:#fff;border-radius:0 0 4px 0;padding:0 6px;cursor:ns-resize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cio-line.out .cio-tag{background:#8b7fb5}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#202124;color:#fff;padding:8px 14px;border-radius:8px;z-index:200;font-size:13px}
+.usebtn{margin-top:5px;width:100%}
+.slider{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px}
+.slider input{width:90px}
+.hint{color:#b0b3b8;font-size:12px;text-align:center;padding:10px 4px;font-style:italic}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--lc);border-radius:5px;padding:6px 8px;cursor:grab;position:relative;z-index:2}
+.card:hover{box-shadow:0 2px 8px rgba(0,0,0,.13)}
+.card.dragging{opacity:.35}
+.card.conflict{outline:2px solid var(--warn)}
+.card.hotel.cal{margin:4px 3px}
+.c-top{display:flex;gap:6px;align-items:flex-start}
+.c-ic{flex:none;font-size:13px;line-height:1.35}
+.c-title{font-weight:600;flex:1;word-break:break-word}
+.c-link{flex:none;text-decoration:none;color:var(--accent);font-weight:700}
+.c-meta{color:var(--mute);font-size:12px;margin-top:2px}
+.c-price{font-size:12.5px;margin-top:3px}
+.c-price .u,.nofee{color:var(--mute);font-size:11.5px}
+.card details{margin-top:4px;font-size:12px}
+.card summary{cursor:pointer;color:var(--accent)}
+.prog{white-space:pre-wrap;color:var(--ink);margin-top:3px;padding-left:2px}
+.stepper{display:inline-flex;align-items:center;gap:4px;margin-left:4px}
+.stepper button{border:1px solid var(--line);background:#fff;border-radius:4px;width:20px;height:20px;line-height:1;cursor:pointer;padding:0}
+.pax{display:flex;gap:3px;margin-top:3px;flex-wrap:wrap}
+.pax i{font-style:normal;font-size:10.5px;background:var(--head);border-radius:9px;padding:0 6px;color:var(--mute)}
+
+/* summary */
+.summary{margin:0 20px 18px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.summary .big{font-size:16px;font-weight:700}
+.summary .it{color:var(--mute);font-size:12.5px}
+.summary .it b{color:var(--ink)}
+
+/* tray */
+.trayhead{display:flex;gap:12px;align-items:baseline;margin:0 20px 8px}
+.trayhead span{color:var(--mute);font-size:12px}
+.tray{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:10px;overflow-x:auto;margin:0 20px 50px;align-items:stretch}
+.tcol{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:160px;display:flex;flex-direction:column}
+.thead{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-weight:700;border-radius:5px 5px 0 0}
+.tbody{padding:8px;display:flex;flex-direction:column;gap:7px;flex:1}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,22,24,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+.dlg{background:#fff;border-radius:8px;width:min(640px,100%);padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.dlg h3{margin:0 0 12px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.grid2 .full{grid-column:1/-1}
+.fld label{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.fld input:not([type=checkbox]):not([type=color]),.fld select,.fld textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.fld textarea{min-height:70px;resize:vertical}
+.fld .hintline{font-size:11.5px;color:var(--mute);margin-top:3px}
+.fee{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:8px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{display:inline-flex;gap:5px;align-items:center;color:var(--ink);font-size:13px;margin:0}
+.acts{display:flex;gap:8px;margin-top:16px;align-items:center}
+.row{display:grid;grid-template-columns:1fr 70px 34px;gap:8px;align-items:center;margin-bottom:6px}
+.row input[type=color]{width:100%;height:30px;padding:0;border:1px solid var(--line);border-radius:5px}
+.rates{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sechead{font-weight:700;margin:16px 0 8px}
+.sechead:first-of-type{margin-top:0}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}.fee{grid-template-columns:1fr 1fr}}
+</style>
+<style>
+.syncst{color:var(--mute)}
+.syncst.warn{color:var(--warn);font-weight:600}
+.join{max-width:380px;margin:12vh auto;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:center}
+.join p{color:var(--mute)}
+.join form{display:flex;gap:8px;justify-content:center}
+.join input{font-size:22px;letter-spacing:4px;text-align:center;width:180px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.join .btn{font-size:16px;padding:8px 16px}
+.jmsg{min-height:20px;margin-top:10px;color:var(--warn)}
+.who{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.exsum{color:var(--mute);font-size:12.5px;margin:6px 0 4px}
+.exsum b{color:var(--ink)}
+.exday{font-weight:700;font-size:12px;color:var(--mute);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.exrow{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.exrow:hover{background:var(--head)}
+.exic{font-size:16px;width:22px;text-align:center}
+.ext{flex:1;display:flex;flex-direction:column;min-width:0}
+.ext span,.exa span{color:var(--mute);font-size:11.5px}
+.exa{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.settle{margin:8px 0 0;padding-left:18px}
+.settle li{margin:3px 0}
+.hist{max-height:60vh;overflow:auto}
+.hrow{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.hwhen{color:var(--mute);font-size:12px;white-space:nowrap;width:110px}
+.hwhat{flex:1}
+.fab{position:fixed;right:16px;bottom:16px;z-index:50;background:var(--accent);color:#fff;border:0;border-radius:24px;padding:12px 18px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+@media (max-width:700px){
+  .top{padding:10px 12px;position:static}
+  .top h1{font-size:16px}
+  .ctl label{display:none}
+  .calwrap,.owes,.summary{margin-left:8px;margin-right:8px}
+  .trayhead,.tray{margin-left:8px;margin-right:8px}
+  .bar2{padding:8px 8px}
+  .adds{display:none}
+  .owes{padding:10px}
+  .dlg{padding:14px}
+  .fld input:not([type=checkbox]),.fld select{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal" class="modal" hidden></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+<script src="vendor/supabase.js"></script>
+
+<script>
+/* ---------- constants ---------- */
+const DAYS = Array.from({length: 11}, (_, i) => new Date(Date.UTC(2027, 0, 4 + i)).toISOString().slice(0, 10)); // 4–14 Jan 2027
+const LAYERS = {
+  hotel:      {label:'Hotels',      one:'Hotel',      icon:'🛏', color:'#6d5a9e'},
+  flight:     {label:'Flights',     one:'Flight',     icon:'✈',  color:'#2a7f8f'},
+  transport:  {label:'Transport',   one:'Transport',  icon:'🚐', color:'#a8741a'},
+  activity:   {label:'Activities',  one:'Activity',   icon:'◆',  color:'#b34a2f'},
+  restaurant: {label:'Restaurants', one:'Restaurant', icon:'🍜', color:'#4b7f3f'}
+};
+const CUR = ['AED', 'JOD', 'EGP', 'EUR', 'THB'];
+const DEC = {AED:0, JOD:2, EGP:0, EUR:0, THB:0};
+const ALL = [0, 1, 2, 3, 4];
+const STATUS = {approved:{label:'Approved'}, booked:{label:'Booked'}, paid:{label:'Paid'}, cancelled:{label:'Cancelled'}};
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const fmtDate = iso => iso.split('-').reverse().join('/');
+const wd = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en', {weekday:'long', timeZone:'UTC'});
+const wdShort = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en', {weekday:'short', timeZone:'UTC'});
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const fmtDur = m => { m = +m || 0; if (!m) return ''; const h = Math.floor(m / 60), r = m % 60; return (h ? h + 'h' : '') + (r ? (h ? ' ' : '') + r + 'm' : ''); };
+function endTime(c) {
+  if (!c.time || !c.dur) return '';
+  const [h, m] = c.time.split(':').map(Number);
+  const t = (h * 60 + m + +c.dur) % 1440;
+  return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+}
+function slugTitle(url) {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean);
+    let s = parts.filter(p => !/^(hotel|th|en|en-gb|en-us|activity|attraction|attractions|[a-z]{2})$/i.test(p)).pop() || '';
+    s = s.replace(/(\.[a-z]{2}(-[a-z]{2})?)?\.html?$/i, '').replace(/^\d+-/, '').replace(/-[lt]\d+$/i, '').replace(/[-_]+/g, ' ').trim();
+    return s.replace(/\b\w/g, m => m.toUpperCase());
+  } catch { return ''; }
+}
+
+/* ---------- shared backend ---------- */
+const SB_URL = 'https://rxpisayxgpfhsoxekdip.supabase.co';
+const SB_KEY = 'sb_publishable_sBIvz_resEpR7bPCKsafFA_Rkd0vGj5'; // publishable key: safe to be public, access is enforced in the database
+const APP_VERSION = 'v18';
+const CACHE_KEY = 'trip-cache-v2', PREFS_KEY = 'trip-prefs-v2', OUTBOX_KEY = 'trip-outbox-v2', ME_KEY = 'trip-me-v2';
+const META_KEYS = ['travelers', 'cities', 'dayCity', 'groups', 'rates'];
+const CATS = {food:'🍜 Food & drinks', transport:'🚕 Transport', activity:'🎟 Activities', shopping:'🛍 Shopping', hotel:'🛏 Hotel', other:'• Other'};
+
+function supabaseBackend() {
+  const sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'trip-auth'}});
+  let uidv = null;
+  const chk = r => { if (r.error) throw r.error; return r.data; };
+  return {
+    async session() { const {data} = await sb.auth.getSession(); uidv = data.session ? data.session.user.id : null; return data.session; },
+    async signIn() { const d = chk(await sb.auth.signInAnonymously()); uidv = d.user.id; return d.session; },
+    uid: () => uidv,
+    async join(pin) { return chk(await sb.rpc('join_trip', {p_pin:pin})); },
+    async isMember() { return chk(await sb.rpc('is_trip_member')); },
+    async members() { return chk(await sb.from('trip_members').select('user_id,traveler')); },
+    async setMe(t) { chk(await sb.from('trip_members').update({traveler:t}).eq('user_id', uidv)); },
+    async fetchAll() { return chk(await sb.from('trip_items').select('kind,id,data')); },
+    async put(kind, id, data) { chk(await sb.from('trip_items').upsert({kind, id, data})); },
+    async del(kind, id) { chk(await sb.from('trip_items').delete().eq('kind', kind).eq('id', id)); },
+    async log(n) { return chk(await sb.from('trip_log').select('n,at,user_id,op,kind,id,before,after').order('n', {ascending:false}).limit(n)); },
+    subscribe(onChange, onStatus) {
+      return sb.channel('trip-items').on('postgres_changes', {event:'*', schema:'public', table:'trip_items'}, p => onChange(p)).subscribe(s => onStatus && onStatus(s));
+    },
+    async signOut() { await sb.auth.signOut(); uidv = null; }
+  };
+}
+const B = window.__TRIP_BACKEND__ || supabaseBackend();
+
+/* ---------- state ---------- */
+const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const PREF_DEF = {display:'AED', basis:'pp', dayw:150, hh:48, count:'all', layers:{hotel:true, flight:true, transport:true, activity:true, restaurant:true}};
+function emptyState() {
+  const p = Object.assign({}, PREF_DEF, lsGet(PREFS_KEY, {}));
+  return {
+    settings:{pax:5, rates:{AED:1, JOD:0.193, EGP:13.6, EUR:0.235, THB:8.9}, display:p.display, basis:p.basis, dayw:p.dayw, hh:p.hh, count:p.count},
+    travelers:[], layers:Object.assign({}, PREF_DEF.layers, p.layers), cities:[], dayCity:{}, cards:[], groups:[], expenses:[]
+  };
+}
+let S = emptyState();
+let M = null; // modal state
+let ME = lsGet(ME_KEY, null); // traveler index of this device
+let synced = new Map(); // "kind:id" -> JSON the server has (or will have once the outbox is sent)
+let outbox = lsGet(OUTBOX_KEY, []); // [{key, op:'put'|'del', data}]
+let READY = false, needRender = false, members = [];
+
+function savePrefs() {
+  const s = S.settings;
+  lsSet(PREFS_KEY, {display:s.display, basis:s.basis, dayw:s.dayw, hh:s.hh, count:s.count, layers:S.layers});
+}
+function mk(type, title, city, extra = {}) {
+  return Object.assign({
+    id: uid(), type, title, city, link: '', fee: {amount: 0, cur: 'AED', basis: type === 'hotel' ? 'total' : 'pp'},
+    day: null, time: '', dur: 0, nights: 1, pax: [...ALL], from: '', to: '', notes: '', program: '', place: '', opt: false, img: '', status: null, payer: null, cin: '14:00', cout: '12:00'
+  }, extra);
+}
+function fixCard(c) {
+  const d = mk(c.type || 'activity', '', 'gen');
+  Object.keys(d).forEach(k => { if (c[k] === undefined) c[k] = k === 'id' ? uid() : d[k]; });
+  if (!c.fee || typeof c.fee !== 'object') c.fee = {amount:0, cur:'AED', basis:'pp'};
+  delete c._conflict;
+  return c;
+}
+// Items as stored in the database: "kind:id" -> JSON text.
+function itemsOf(st) {
+  const m = new Map();
+  st.cards.forEach(c => { const x = Object.assign({}, c); delete x._conflict; m.set('card:' + c.id, JSON.stringify(x)); });
+  st.expenses.forEach(e => m.set('expense:' + e.id, JSON.stringify(e)));
+  if (st.travelers.length) {
+    m.set('meta:travelers', JSON.stringify(st.travelers)); m.set('meta:cities', JSON.stringify(st.cities));
+    m.set('meta:dayCity', JSON.stringify(st.dayCity)); m.set('meta:groups', JSON.stringify(st.groups || []));
+    m.set('meta:rates', JSON.stringify(st.settings.rates));
+  }
+  return m;
+}
+const splitKey = key => { const i = key.indexOf(':'); return [key.slice(0, i), key.slice(i + 1)]; };
+// Put one stored item into S (data = null removes it).
+function applyItem(kind, id, data) {
+  if (kind === 'card') {
+    const i = S.cards.findIndex(c => c.id === id);
+    if (data == null) { if (i >= 0) S.cards.splice(i, 1); }
+    else { const c = fixCard(JSON.parse(JSON.stringify(data))); c.id = id; if (i >= 0) S.cards[i] = c; else S.cards.push(c); }
+  } else if (kind === 'expense') {
+    const i = S.expenses.findIndex(e => e.id === id);
+    if (data == null) { if (i >= 0) S.expenses.splice(i, 1); }
+    else { const e = Object.assign(JSON.parse(JSON.stringify(data)), {id}); if (i >= 0) S.expenses[i] = e; else S.expenses.push(e); }
+  } else if (kind === 'meta' && data != null) {
+    if (id === 'rates') S.settings.rates = Object.assign({AED:1}, data);
+    else if (META_KEYS.includes(id)) S[id] = JSON.parse(JSON.stringify(data));
+    if (id === 'travelers') S.settings.pax = S.travelers.length || 5;
+  }
+}
+function saveCache() { lsSet(CACHE_KEY, {travelers:S.travelers, cities:S.cities, dayCity:S.dayCity, groups:S.groups, rates:S.settings.rates, cards:S.cards, expenses:S.expenses}); }
+function loadCache() {
+  const c = lsGet(CACHE_KEY, null); if (!c || !c.travelers) return false;
+  S.travelers = c.travelers; S.cities = c.cities || []; S.dayCity = c.dayCity || {}; S.groups = c.groups || []; S.settings.rates = c.rates || S.settings.rates;
+  S.cards = (c.cards || []).map(fixCard); S.expenses = c.expenses || []; S.settings.pax = S.travelers.length || 5;
+  outbox.forEach(o => { const [k, id] = splitKey(o.key); applyItem(k, id, o.op === 'del' ? null : o.data); });
+  return true;
+}
+// Save: compare with what the server has, queue the differences, send them.
+function commit() {
+  syncHotels();
+  const now = itemsOf(S);
+  now.forEach((json, key) => { if (synced.get(key) !== json) { synced.set(key, json); queue(key, 'put', JSON.parse(json)); } });
+  [...synced.keys()].forEach(key => { if (!now.has(key)) { synced.delete(key); queue(key, 'del', null); } });
+  saveCache(); savePrefs(); render(); flush();
+}
+function queue(key, op, data) {
+  outbox = outbox.filter(o => o.key !== key); outbox.push({key, op, data}); lsSet(OUTBOX_KEY, outbox);
+}
+let flushing = false, retryT = null;
+async function flush() {
+  if (flushing || !READY) return; flushing = true; setStatus();
+  try {
+    while (outbox.length) {
+      const o = outbox[0], [kind, id] = splitKey(o.key);
+      try { if (o.op === 'del') await B.del(kind, id); else await B.put(kind, id, o.data); }
+      catch (e) {
+        if (isNetErr(e)) { clearTimeout(retryT); retryT = setTimeout(flush, 8000); break; }
+        if (e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''))) { toast('This device is no longer signed in to the trip. Enter the group code again.'); showJoin(); break; }
+        console.warn('Dropped a change the server refused', o, e); toast('One change could not be saved: ' + (e.message || e));
+      }
+      if (outbox[0] === o) { outbox.shift(); lsSet(OUTBOX_KEY, outbox); }
+    }
+  } finally { flushing = false; setStatus(); }
+}
+const isNetErr = e => !navigator.onLine || !e || e.name === 'TypeError' || /fetch|network|timeout|load failed/i.test(String(e.message || e));
+function setStatus() {
+  const el = $('syncst'); if (!el) return;
+  const n = outbox.length;
+  el.textContent = !navigator.onLine ? (n ? `Offline · ${n} change${n > 1 ? 's' : ''} waiting` : 'Offline') : n ? 'Saving…' : '✓ Saved';
+  el.className = 'syncst' + (!navigator.onLine || n > 2 ? ' warn' : '');
+}
+// Load everything from the server, then re-apply changes still waiting in the outbox.
+async function pull() {
+  const rows = await B.fetchAll();
+  const keep = emptyState(); S.cards = []; S.expenses = []; S.travelers = []; S.cities = []; S.dayCity = {}; S.groups = []; S.settings.rates = keep.settings.rates;
+  synced = new Map();
+  rows.forEach(r => { applyItem(r.kind, r.id, r.data); synced.set(r.kind + ':' + r.id, null); });
+  // record the server state in the same form commit() compares against
+  const cur = itemsOf(S); rows.forEach(r => { const k = r.kind + ':' + r.id; synced.set(k, cur.get(k) ?? JSON.stringify(r.data)); });
+  outbox.forEach(o => { const [k, id] = splitKey(o.key); applyItem(k, id, o.op === 'del' ? null : o.data); if (o.op === 'del') synced.delete(o.key); else synced.set(o.key, JSON.stringify(o.data)); });
+  try { members = await B.members(); } catch {}
+  saveCache();
+}
+function onRemote(p) {
+  const row = p.new && p.new.kind ? p.new : p.old; if (!row || !row.kind) return;
+  const key = row.kind + ':' + row.id;
+  if (outbox.some(o => o.key === key)) return; // our own newer change is on its way
+  const data = p.eventType === 'DELETE' ? null : p.new.data;
+  applyItem(row.kind, row.id, data);
+  if (data == null) synced.delete(key); else synced.set(key, itemsOf(S).get(key) ?? JSON.stringify(data));
+  saveCache(); softRender();
+}
+let rT = null;
+function softRender() {
+  if (M || dragId || dragCio || dragGroup) { needRender = true; return; }
+  clearTimeout(rT); rT = setTimeout(render, 60);
+}
+let lastPull = 0;
+async function refresh() {
+  if (!READY || Date.now() - lastPull < 10000) return; lastPull = Date.now();
+  try { await pull(); softRender(); flush(); if (ME != null) subscribeOnce(); } catch (e) { setStatus(); }
+}
+const card = id => S.cards.find(c => c.id === id);
+const city = id => S.cities.find(c => c.id === id) || {id:'gen', name:'General', color:'#e5e7eb'};
+const meName = () => ME != null && S.travelers[ME] ? S.travelers[ME] : 'Choose';
+
+/* ---------- money ---------- */
+const paxList = c => (c.pax && c.pax.length) ? c.pax : ALL;
+const paxOf = c => paxList(c).length;
+const counted = c => c.status !== 'cancelled' && (S.settings.count !== 'confirmed' || ['booked', 'paid'].includes(c.status));
+function costAED(c) {
+  const f = c.fee; if (!f || !f.amount) return 0;
+  const base = f.amount / (S.settings.rates[f.cur] || 1);
+  const p = paxOf(c);
+  if (f.basis === 'pp') return base * p;
+  if (f.basis === 'night') return base * (c.nights || 1);
+  return base;
+}
+function money(aed) {
+  const cur = S.settings.display, v = aed * S.settings.rates[cur];
+  return cur + ' ' + v.toLocaleString('en', {minimumFractionDigits:DEC[cur], maximumFractionDigits:DEC[cur]});
+}
+function priceHTML(c) {
+  const t = costAED(c); if (!t) return '<span class="nofee">No fee set</span>';
+  const pp = S.settings.basis === 'pp';
+  const extra = c.type === 'hotel' && c.fee.basis === 'night' ? ` · ${c.nights || 1} night${(c.nights || 1) > 1 ? 's' : ''}` : '';
+  return `<b>${money(pp ? t / paxOf(c) : t)}</b> <span class="u">${pp ? 'per person' : 'total'}${extra}</span>`;
+}
+
+/* ---------- card rendering ---------- */
+const chipHTML = c => c.status
+  ? `<span class="st st-${c.status}" data-act="cycle" data-id="${c.id}" title="Click to change status">${STATUS[c.status].label}</span>`
+  : `<span class="st none" data-act="cycle" data-id="${c.id}" title="Set status">+ status</span>`;
+function cardHTML(c, ctx) {
+  const L = LAYERS[c.type];
+  const t = c.type !== 'hotel' && c.time ? c.time + (endTime(c) ? '–' + endTime(c) : '') : '';
+  const bits = [t, c.type !== 'hotel' ? fmtDur(c.dur) : '', (c.from || c.to) ? `${esc(c.from)} → ${esc(c.to)}` : ''].filter(Boolean).join(' · ');
+  const px = paxList(c);
+  const pax = (c.type === 'flight' || px.length < S.settings.pax) ? `<div class="pax">${px.map(i => `<i>${esc(S.travelers[i] || '')}</i>`).join('')}</div>` : '';
+  const stepper = false
+    ? `<span class="stepper"><button data-act="nd" data-id="${c.id}" title="Fewer nights">−</button><button data-act="ni" data-id="${c.id}" title="More nights">+</button></span>` : '';
+  const nightsTxt = c.type === 'hotel' ? `In ${esc(c.cin || '14:00')} · Out ${esc(c.cout || '12:00')} · ${c.nights || 1} night${(c.nights || 1) > 1 ? 's' : ''}` : '';
+  const grp = ctx === 'cal' && c.group && (S.groups || []).find(g => g.id === c.group);
+  const linkIcons = pinHTML(c) + (c.link ? `<a class="c-link" href="${esc(c.link)}" target="_blank" rel="noopener" title="${esc(host(c.link))}">↗</a>` : '');
+  const noteHTML = c.notes && (ctx === 'tray' || c.type !== 'hotel') ? `<div class="c-note" title="${esc(c.notes)}">${esc(c.notes)}</div>` : '';
+  const img = c.img && (ctx === 'tray' || c.type !== 'hotel') ? `<img class="c-img" src="${esc(c.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" draggable="false" onerror="this.remove()">` : '';
+  return `<div class="card ${c.type} ${ctx}${c._conflict ? ' conflict' : ''}${c.status === 'cancelled' ? ' cancelled' : ''}" draggable="${c.type === 'hotel' ? 'false' : 'true'}" data-card="${c.id}" style="--lc:${L.color}">
+    ${img}<div class="c-top"><span class="c-ic">${L.icon}</span><span class="c-title">${esc(c.title)}</span>${c.type === 'hotel' ? '' : linkIcons}</div>
+    ${(bits || nightsTxt) ? `<div class="c-meta">${bits}${nightsTxt}${stepper}${c.type === 'hotel' ? ' ' + linkIcons : ''}${grp ? ` <span class="btag">▦ ${esc(grp.title)}</span>` : ''}</div>` : ''}
+    ${noteHTML}${pax}
+    <div class="c-pr"><div class="c-price">${priceHTML(c)}</div>${chipHTML(c)}</div>
+    ${ctx === 'tray' && c.type === 'hotel' && c.opt ? `<button class="btn sm usebtn" data-act="usehotel" data-id="${c.id}">Use in calendar</button>` : ''}
+    ${c.program ? `<details><summary>Program</summary><div class="prog">${esc(c.program)}</div></details>` : ''}
+  </div>`;
+}
+const byTime = (a, b) => (a.time || '99:99').localeCompare(b.time || '99:99');
+
+/* ---------- maps ---------- */
+const enc = encodeURIComponent;
+const isMapsLink = u => /(^|\.)(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test((u || '').replace(/^https?:\/\//, ''));
+function placeQuery(c) {
+  if (c.place) return c.place;
+  const ct = c.city && c.city !== 'gen' ? city(c.city).name + ', ' : '';
+  return c.title + ', ' + ct + 'Thailand';
+}
+const searchUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + enc(q);
+function mapUrl(c) {
+  if (!['hotel', 'activity', 'restaurant'].includes(c.type)) return '';
+  if (isMapsLink(c.link)) return c.link;
+  if (c.type === 'hotel' && !c.place && !c.link) return '';
+  return searchUrl(placeQuery(c));
+}
+const pinHTML = c => { const u = mapUrl(c); return u ? `<a class="c-link" href="${esc(u)}" target="_blank" rel="noopener" title="Open in Google Maps">📍</a>` : ''; };
+function routeUrl(qs) {
+  qs = qs.slice(0, 11); if (!qs.length) return '';
+  if (qs.length === 1) return searchUrl(qs[0]);
+  const mid = qs.slice(1, -1);
+  return 'https://www.google.com/maps/dir/?api=1&origin=' + enc(qs[0]) + '&destination=' + enc(qs[qs.length - 1]) + (mid.length ? '&waypoints=' + enc(mid.join('|')) : '');
+}
+function exportMapCsv() {
+  const rows = [['Name', 'Location', 'Layer', 'City', 'Date', 'Time', 'Status', 'Link', 'Notes']];
+  S.cards.filter(c => ['hotel', 'activity', 'restaurant'].includes(c.type) && c.status !== 'cancelled' && (c.type !== 'hotel' || c.place || c.link))
+    .forEach(c => rows.push([c.title, placeQuery(c), LAYERS[c.type].one, city(c.city).name, c.day ? fmtDate(c.day) : '', c.time || '', c.status ? STATUS[c.status].label : '', c.link, c.notes]));
+  const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'thailand-trip-places.csv'; a.click();
+}
+
+/* ---------- time grid ---------- */
+let RG = {s:6, e:22};
+const MINH = 40; // minimum card height in px
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const minDur = () => Math.round(MINH / S.settings.hh * 60);
+function timeRange() {
+  let a = 6, b = 22;
+  S.cards.forEach(c => {
+    if (!c.day || c.type === 'hotel' || !c.time) return;
+    const st = toMin(c.time) / 60, en = Math.min(24, st + Math.max(c.dur || 0, minDur()) / 60);
+    a = Math.min(a, Math.floor(st)); b = Math.max(b, Math.ceil(en));
+  });
+  S.cards.forEach(c => {
+    if (c.type !== 'hotel' || !c.day) return;
+    [c.cin || '14:00', c.cout || '12:00'].forEach(t => { const st = toMin(t) / 60; a = Math.min(a, Math.floor(st)); b = Math.max(b, Math.ceil(st + 0.5)); });
+  });
+  return {s:Math.max(0, a), e:Math.min(24, b)};
+}
+function layoutEvents(cs) {
+  const ev = cs.map(c => ({c, s:toMin(c.time), e:Math.min(1440, toMin(c.time) + Math.max(+c.dur || 0, minDur()))})).sort((a, b) => a.s - b.s || b.e - a.e);
+  const out = []; let cl = [], ce = 0;
+  const flush = () => {
+    const lanes = [];
+    cl.forEach(x => { let i = lanes.findIndex(le => le <= x.s); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = x.e; x.lane = i; });
+    cl.forEach(x => x.n = lanes.length); out.push(...cl); cl = []; ce = 0;
+  };
+  ev.forEach(x => { if (cl.length && x.s >= ce) flush(); cl.push(x); ce = Math.max(ce, x.e); });
+  flush();
+  return out;
+}
+function markHTML(m, R) {
+  const top = (toMin(m.time) / 60 - R.s) * S.settings.hh;
+  const lab = (m.kind === 'in' ? '▲ Check-in ' : '▼ Check-out ') + m.time + ' · ' + m.c.title;
+  return `<div class="cio-line ${m.kind}" style="top:${top}px"><span class="cio-tag" draggable="true" data-cio="${m.c.id}:${m.kind}" data-card="${m.c.id}" title="Drag up or down to change the time. Click to edit the hotel.">${esc(lab)}</span></div>`;
+}
+function cioDay(key) {
+  const [id, kind] = key.split(':'), c = card(id), s0 = DAYS.indexOf(c.day), nn = Math.min(c.nights || 1, 10 - s0);
+  return kind === 'in' ? DAYS[s0] : DAYS[s0 + nn];
+}
+function timeFromY(z, e) {
+  const y = e.clientY - z.getBoundingClientRect().top - grabY;
+  const m = Math.min(1425, Math.max(0, Math.round((RG.s * 60 + y / S.settings.hh * 60) / 15) * 15));
+  return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+}
+function evHTML(x, R) {
+  const c = x.c, L = LAYERS[c.type], HH = S.settings.hh;
+  const top = (x.s / 60 - R.s) * HH, ht = Math.max(MINH, (x.e - x.s) / 60 * HH) - 2;
+  const t = c.time + (endTime(c) ? '–' + endTime(c) : '');
+  const tip = [c.title, t + (c.dur ? ' · ' + fmtDur(c.dur) : ''), (c.from || c.to) ? c.from + ' → ' + c.to : '', priceHTML(c).replace(/<[^>]+>/g, ''), c.program, c.notes].filter(Boolean).join('\n');
+  const px = paxList(c);
+  const pax = px.length < S.settings.pax ? `<div class="ev-x">${px.map(i => esc(S.travelers[i] || '')).join(', ')}</div>` : '';
+  return `<div class="card ev ${c.type}${c._conflict ? ' conflict' : ''}${c.status === 'cancelled' ? ' cancelled' : ''}" draggable="true" data-card="${c.id}" title="${esc(tip)}"
+    style="--lc:${L.color};--evh:${ht}px;top:${top}px;height:${ht}px;left:calc(${x.lane / x.n * 100}% + 1px);width:calc(${100 / x.n}% - 3px)">
+    <div class="ev-t">${L.icon} ${esc(c.title)}${pinHTML(c)}${c.link ? ` <a class="c-link" href="${esc(c.link)}" target="_blank" rel="noopener">↗</a>` : ''}</div>
+    <div class="ev-m">${t}${(c.from || c.to) ? ' · ' + esc(c.from) + ' → ' + esc(c.to) : ''}</div>${pax}
+    <div class="ev-p">${priceHTML(c)} ${c.status ? chipHTML(c) : ''}</div></div>`;
+}
+
+/* ---------- sections ---------- */
+function topbar() {
+  const pp = S.settings.basis === 'pp';
+  return `<header class="top">
+    <div><h1>Thailand trip planner</h1><div class="sub">${fmtDate(DAYS[0])} – ${fmtDate(DAYS[10])} · ${S.settings.pax} travelers · <span id="syncst" class="syncst"></span></div></div>
+    <div class="spacer"></div>
+    <button class="btn sm" data-act="whoami" title="Change who you are on this device">👤 ${esc(meName())}</button>
+    <button class="btn primary sm" data-act="addexp">+ Expense</button>
+    <div class="ctl"><label>Currency</label><select data-ctl="display">${CUR.map(c => `<option ${c === S.settings.display ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+    <div class="seg"><button class="${pp ? 'on' : ''}" data-act="basis" data-v="pp">Per person</button><button class="${pp ? '' : 'on'}" data-act="basis" data-v="total">Total</button></div>
+    <details class="menu"><summary class="btn">View</summary><div class="pop">
+      <a class="btn" href="#expenses">Jump to expenses</a>
+      <label class="slider">Day width <input type="range" min="110" max="260" step="10" value="${S.settings.dayw}" data-ctl="dayw"></label>
+      <label class="slider">Hour height <input type="range" min="40" max="110" step="8" value="${S.settings.hh}" data-ctl="hh"></label></div></details>
+    <details class="menu"><summary class="btn">More</summary><div class="pop">
+      <button class="btn" data-act="settings">Settings</button>
+      <button class="btn" data-act="history">Change history (undo)</button>
+      <button class="btn" data-act="exportmap" title="CSV of hotels, activities and restaurants to import into Google My Maps">Map CSV</button>
+      <button class="btn" data-act="export" title="Download a backup copy of the whole plan">Download backup</button>
+      <button class="btn" data-act="import" title="Adds or updates cards from a plan file. Nothing is deleted.">Import plan file</button>
+      <button class="btn danger" data-act="signout">Sign out on this device</button></div></details>
+  </header>
+  <div class="bar2">
+    <div class="layers">${Object.entries(LAYERS).map(([k, L]) => `<label class="chip" style="--lc:${L.color}"><input type="checkbox" data-ctl="layer" data-k="${k}" ${S.layers[k] ? 'checked' : ''}> ${L.icon} ${L.label}</label>`).join('')}</div>
+    <div class="adds">${Object.entries(LAYERS).map(([k, L]) => `<button class="btn sm" data-act="add" data-type="${k}">+ ${L.one}</button>`).join('')}</div>
+  </div>`;
+}
+
+function citySegs() {
+  const segs = [];
+  DAYS.forEach((d, i) => {
+    const c = S.dayCity[d], last = segs[segs.length - 1];
+    if (last && last.city === c) last.len++; else segs.push({city:c, start:i, len:1});
+  });
+  segs.forEach(x => x.nights = x.len - (x.start + x.len === DAYS.length ? 1 : 0));
+  return segs;
+}
+// One hotel per city: a hotel follows its city's first stay unless you set a check-in day or number of nights on the card.
+function syncHotels() {
+  const segs = citySegs();
+  S.cards.filter(c => c.type === 'hotel').forEach(c => {
+    if (c.opt) { c.day = null; return; }
+    const sg = segs.find(x => x.city === c.city && x.nights > 0);
+    const si = c.inDay ? DAYS.indexOf(c.inDay) : (sg ? sg.start : -1);
+    if (si < 0 || si > 9) { c.day = null; return; }
+    let n = c.nightsOv;
+    if (!n) {
+      if (!c.inDay && sg) n = sg.nights;
+      else { n = 0; while (si + n < 10 && S.dayCity[DAYS[si + n]] === S.dayCity[DAYS[si]]) n++; }
+    }
+    c.day = DAYS[si]; c.nights = Math.max(1, Math.min(n, 10 - si));
+  });
+}
+function hotelRow(segs) {
+  const hs = S.layers.hotel ? S.cards.filter(c => c.type === 'hotel' && c.day).map(c => ({c, s:DAYS.indexOf(c.day), e:DAYS.indexOf(c.day) + Math.max(1, c.nights || 1)})).sort((a, b) => a.s - b.s) : [];
+  const ends = [];
+  hs.forEach(x => {
+    let i = ends.findIndex(e => e <= x.s);
+    if (i < 0) { i = ends.length; ends.push(0); }
+    ends[i] = x.e; x.lane = i;
+    x.c._conflict = hs.some(o => o !== x && o.s < x.e && x.s < o.e);
+  });
+  const n = Math.max(1, ends.length), covered = new Set();
+  hs.forEach(x => { for (let k = x.s; k < x.e; k++) covered.add(k); });
+  let h = `<div class="hotelrow" style="grid-row:2">`;
+  DAYS.forEach((d, i) => { h += `<div class="night${i === 10 ? ' out' : covered.has(i) ? '' : ' empty'}" style="grid-column:${i + 1};grid-row:1/span ${n}"></div>`; });
+  hs.forEach(x => { h += `<div class="hslot" style="grid-column:${x.s + 1}/span ${x.e - x.s};grid-row:${x.lane + 1}">${cardHTML(x.c, 'cal')}</div>`; });
+  if (S.layers.hotel) segs.forEach(sg => {
+    if (sg.nights > 0 && !S.cards.some(c => c.type === 'hotel' && c.city === sg.city && !c.opt))
+      h += `<button class="addhotel" style="grid-column:${sg.start + 1}/span ${sg.len};grid-row:1" data-act="add" data-type="hotel" data-city="${sg.city}">+ Add hotel for ${esc(city(sg.city).name)}</button>`;
+  });
+  return h + '</div>';
+}
+
+function calendar() {
+  const segs = citySegs();
+  const R = timeRange(), HH = S.settings.hh;
+  RG = R;
+  const tripUrl = routeUrl(segs.map(x => city(x.city).name + ', Thailand'));
+
+  let h = `<div class="calwrap"><div class="cal" style="--dayw:${S.settings.dayw}px;--hh:${HH}px">`;
+  h += `<div class="lab bold" style="grid-row:1;grid-column:1"><a class="maplink" style="margin:0;font-size:13px" href="${esc(tripUrl)}" target="_blank" rel="noopener" title="Route through all cities in Google Maps">Trip map ↗</a></div>`;
+  h += `<div class="lab bold" style="grid-row:2;grid-column:1">Hotels</div>`;
+  segs.forEach(sg => {
+    const c = city(sg.city), col = `grid-column:${sg.start + 2}/span ${sg.len}`;
+    h += `<div class="citybar" style="grid-row:1;${col};background:${c.color}"><div class="cn">${esc(c.name)}<a class="maplink" href="${searchUrl(c.name + ', Thailand')}" target="_blank" rel="noopener">map ↗</a></div><div class="cs">${sg.len} day${sg.len === 1 ? '' : 's'} · ${sg.nights} night${sg.nights === 1 ? '' : 's'}</div></div>`;
+  });
+
+  h += hotelRow(segs);
+
+  h += `<div class="lab" style="grid-row:3;grid-column:1"></div>`;
+  DAYS.forEach((d, i) => {
+    const c = city(S.dayCity[d]);
+    const stops = S.cards.filter(x => x.day === d && (x.type === 'activity' || x.type === 'restaurant') && x.status !== 'cancelled').sort(byTime).map(placeQuery);
+    const ru = routeUrl(stops);
+    h += `<div class="dayhead" style="grid-row:3;grid-column:${i + 2};--cc:${c.color}"><div class="dt">${fmtDate(d)}</div><div class="wd">${wd(d)}${ru ? `<a class="maplink" href="${esc(ru)}" target="_blank" rel="noopener" title="Route through the day's activities and restaurants">route ↗</a>` : ''}</div>
+      <select data-ctl="daycity" data-day="${d}">${S.cities.map(x => `<option value="${x.id}" ${x.id === S.dayCity[d] ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>`;
+  });
+
+  h += `<div class="lab" style="grid-row:4;grid-column:1">No time</div>`;
+  h += `<div class="hours" style="grid-row:5;grid-column:1;height:${(R.e - R.s) * HH}px">${Array.from({length:R.e - R.s}, (_, k) => `<span style="top:${Math.max(0, k * HH - 7)}px">${String(R.s + k).padStart(2, '0')}:00</span>`).join('')}</div>`;
+  const marks = [];
+  if (S.layers.hotel) S.cards.filter(c => c.type === 'hotel' && c.day).forEach(c => {
+    const s0 = DAYS.indexOf(c.day), nn = Math.min(c.nights || 1, 10 - s0);
+    marks.push({c, kind:'in', day:DAYS[s0], time:c.cin || '14:00'}, {c, kind:'out', day:DAYS[s0 + nn], time:c.cout || '12:00'});
+  });
+  DAYS.forEach((d, i) => {
+    const col = `grid-column:${i + 2}`;
+    const cs = S.cards.filter(c => c.day === d && c.type !== 'hotel' && S.layers[c.type]);
+    const untimed = cs.filter(c => !c.time), timed = cs.filter(c => c.time);
+    h += `<div class="untimed" data-dropday="${d}" style="grid-row:4;${col}">${untimed.map(c => cardHTML(c, 'cal')).join('')}</div>`;
+    h += `<div class="tgrid" data-dropday="${d}" data-grid style="grid-row:5;${col};height:${(R.e - R.s) * HH}px">${layoutEvents(timed).map(x => evHTML(x, R)).join('')}${marks.filter(m => m.day === d).map(m => markHTML(m, R)).join('')}</div>`;
+  });
+  return h + '</div></div>';
+}
+
+function owes() {
+  const rows = S.travelers.map(() => ({by:{}, share:0, paid:0}));
+  S.cards.filter(c => c.day && counted(c)).forEach(c => {
+    const t = costAED(c); if (!t) return;
+    const px = paxList(c).filter(i => rows[i]), each = t / px.length;
+    px.forEach(i => { rows[i].by[c.type] = (rows[i].by[c.type] || 0) + each; rows[i].share += each; });
+    if (c.payer != null && rows[c.payer]) rows[c.payer].paid += t;
+  });
+  S.expenses.forEach(e => {
+    const t = expAED(e), px = (e.split || []).filter(i => rows[i]); if (!t || !px.length) return;
+    px.forEach(i => { rows[i].by.expense = (rows[i].by.expense || 0) + t / px.length; rows[i].share += t / px.length; });
+    if (rows[e.payer]) rows[e.payer].paid += t;
+  });
+  return rows;
+}
+
+function summary() {
+  const by = {}, bySt = {approved:0, booked:0, paid:0};
+  Object.keys(LAYERS).forEach(k => by[k] = 0);
+  S.cards.filter(c => c.day && counted(c)).forEach(c => { const t = costAED(c); by[c.type] += t; if (bySt[c.status] !== undefined) bySt[c.status] += t; });
+  const tot = Object.values(by).reduce((a, b) => a + b, 0), pp = S.settings.basis === 'pp', div = pp ? S.settings.pax : 1;
+  const L = Object.keys(LAYERS), L2 = [...L, 'expense'], rows = owes();
+  const sum = k => rows.reduce((a, r) => a + (k === 'share' ? r.share : k === 'paid' ? r.paid : (r.by[k] || 0)), 0);
+  return [`<div class="summary"><div class="big">${pp ? 'Price per person' : 'Total price'} (${S.settings.display}): ${money(tot / div)}</div>
+    ${L.map(k => `<div class="it">${LAYERS[k].icon} ${LAYERS[k].label}: <b>${money(by[k] / div)}</b></div>`).join('')}
+    <div class="it">Count <select data-ctl="count"><option value="all" ${S.settings.count !== 'confirmed' ? 'selected' : ''}>all except cancelled</option><option value="confirmed" ${S.settings.count === 'confirmed' ? 'selected' : ''}>booked + paid only</option></select> · scheduled cards only</div>
+    <div class="it" style="flex-basis:100%">By status: ${Object.keys(bySt).map(k => `<span class="st st-${k}" style="cursor:default">${STATUS[k].label}</span> <b>${money(bySt[k] / div)}</b>`).join(' &nbsp; ')}</div></div>`,
+  `<div class="owes"><h2>Who owes what</h2>
+    <div class="it" style="color:var(--mute);font-size:12px;margin-top:2px">Plan and spending together. Each card's cost is split between the travelers ticked on it, each expense between the people it was split with. "Paid" counts cards with "Paid by" set and logged expenses. Balance = share − paid.</div>
+    <table><thead><tr><th>Traveler</th>${L2.map(k => `<th>${k === 'expense' ? 'Expenses' : LAYERS[k].label}</th>`).join('')}<th>Share</th><th>Paid</th><th>Balance</th></tr></thead><tbody>
+    ${rows.map((r, i) => { const b = r.share - r.paid; return `<tr><td>${esc(S.travelers[i])}</td>${L2.map(k => `<td>${r.by[k] ? money(r.by[k]) : '–'}</td>`).join('')}<td><b>${money(r.share)}</b></td><td>${r.paid ? money(r.paid) : '–'}</td><td class="${b > 0.5 ? 'neg' : b < -0.5 ? 'pos' : ''}">${Math.abs(b) < 0.5 ? '–' : b > 0 ? 'owes ' + money(b) : 'gets back ' + money(-b)}</td></tr>`; }).join('')}
+    <tr class="tot"><td>Group</td>${L2.map(k => `<td>${money(sum(k))}</td>`).join('')}<td>${money(sum('share'))}</td><td>${money(sum('paid'))}</td><td></td></tr></tbody></table></div>`];
+}
+
+function tray() {
+  const cols = [...S.cities, {id:'gen', name:'General (any city)', color:'#e5e7eb'}];
+  const order = Object.keys(LAYERS);
+  const total = ms => ms.reduce((a, c) => a + (+c.dur || 60), 0) + 15 * Math.max(0, ms.length - 1);
+  return `<div class="trayhead"><h2>Card bank</h2><span>Unscheduled cards by city. Drag a card or a whole bundle into the calendar; drag back here to unschedule.</span></div><div class="tray">` +
+    cols.map(col => {
+      const un = S.cards.filter(c => !c.day && c.city === col.id && S.layers[c.type]);
+      const gs = (S.groups || []).filter(g => g.city === col.id).map(g => ({g, ms:un.filter(c => c.group === g.id).sort((a, b) => (a.gi || 0) - (b.gi || 0))})).filter(x => x.ms.length);
+      const inG = new Set(gs.flatMap(x => x.ms.map(c => c.id)));
+      const rest = un.filter(c => !inG.has(c.id)).sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
+      const bundles = gs.map(({g, ms}) => `<div class="bundle" draggable="true" data-groupdrag="${g.id}"><div class="bhead"><span>▦ ${esc(g.title)}</span><span class="bmeta">${ms.length} stops · ${fmtDur(total(ms))}</span></div><div class="bnote">Drag this box to schedule all stops in order</div>${ms.map(c => cardHTML(c, 'tray')).join('')}</div>`).join('');
+      return `<div class="tcol" data-tray="${col.id}"><div class="thead" style="background:${col.color}"><span>${esc(col.name)}</span><button class="btn xs" data-act="add" data-type="activity" data-city="${col.id}" title="Add card">+</button></div>
+        <div class="tbody">${bundles}${rest.map(c => cardHTML(c, 'tray')).join('') || (bundles ? '' : '<div class="hint">empty</div>')}</div></div>`;
+    }).join('') + '</div>';
+}
+
+function render() {
+  if (!READY) return;
+  needRender = false; syncHotels();
+  const keep = ['.calwrap', '.tray'].map(s => { const el = document.querySelector(s); return el ? el.scrollLeft : 0; });
+  const [sm, ow] = summary();
+  $('app').innerHTML = topbar() + calendar() + sm + expensesHTML() + settleHTML() + tray() + ow + '<button class="fab" data-act="addexp" aria-label="Log expense">+ Expense</button>';
+  ['.calwrap', '.tray'].forEach((s, i) => { const el = document.querySelector(s); if (el) el.scrollLeft = keep[i]; });
+  setStatus();
+}
+
+/* ---------- card modal ---------- */
+function blank(preset = {}) {
+  const c = mk(preset.type || 'activity', '', preset.city || 'gen', {dur:60});
+  c.fee.cur = S.settings.display;
+  return Object.assign(c, preset);
+}
+function openCard(id, preset) {
+  const c = id ? JSON.parse(JSON.stringify(card(id))) : blank(preset);
+  delete c._conflict;
+  M = {card:c, isNew:!id};
+  const defOpt = id ? !!c.opt : S.cards.some(x => x.type === 'hotel' && x.city === c.city && !x.opt);
+  const cityOpts = [...S.cities, {id:'gen', name:'General (any city)'}].map(x => `<option value="${x.id}" ${x.id === c.city ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  $('modal').hidden = false;
+  $('modal').innerHTML = `<div class="dlg" data-stop>
+    <h3>${id ? 'Edit card' : 'New card'}</h3>
+    <div class="grid2">
+      <div class="fld"><label>Layer</label><select id="f-type">${Object.entries(LAYERS).map(([k, L]) => `<option value="${k}" ${k === c.type ? 'selected' : ''}>${L.one}</option>`).join('')}</select></div>
+      <div class="fld"><label>City</label><select id="f-city">${cityOpts}</select></div>
+      <div class="fld full"><label>Link (Booking.com, Klook, GetYourGuide, Google Maps…)</label><input id="f-link" value="${esc(c.link)}" placeholder="https://">
+        <div class="hintline">Pasting a link fills the title from the URL if the title is empty. Prices and photos can't be read from the page, so type the fee below.</div></div>
+      <div class="fld full"><label>Title</label><input id="f-title" value="${esc(c.title)}"></div>
+      <div class="fld full"><label>Image URL (optional)</label><input id="f-img" value="${esc(c.img || '')}" placeholder="Right-click an image on the web, copy image address, paste here"></div>
+      <div class="fld full" data-for="hotel activity restaurant"><label>Map location (optional)</label><input id="f-place" value="${esc(c.place || '')}" placeholder="Place name or address. Defaults to the title + city"></div>
+
+      <div class="fld" data-for="flight transport"><label>From</label><input id="f-from" value="${esc(c.from)}"></div>
+      <div class="fld" data-for="flight transport"><label>To</label><input id="f-to" value="${esc(c.to)}"></div>
+      <div class="fld full"><label>Travelers on this card (the cost is split between them)</label><div class="checks">${S.travelers.map((n, i) => `<label><input type="checkbox" name="pax" value="${i}" ${paxList(c).includes(i) ? 'checked' : ''}> ${esc(n)}</label>`).join('')}</div>
+        <div class="hintline">Flights are per person: tick who is on this flight, or duplicate the card for each traveler.</div></div>
+
+      <div class="fld" data-for="flight transport activity restaurant"><label>Start time</label><input id="f-time" type="time" value="${esc(c.time)}"></div>
+      <div class="fld" data-for="flight transport activity restaurant"><label>Duration (hours)</label><input id="f-dur" type="number" min="0" step="0.25" value="${c.dur ? c.dur / 60 : ''}"></div>
+      <div class="fld" data-for="hotel"><label>Nights (blank = follow the city)</label><input id="f-nights" type="number" min="1" max="10" value="${c.nightsOv || ''}" placeholder="auto"></div>
+      <div class="fld" data-for="hotel"><label>Check-in day</label><select id="f-inday"><option value="">Auto (first day in the city)</option>${DAYS.slice(0, 10).map(d => `<option value="${d}" ${d === c.inDay ? 'selected' : ''}>${fmtDate(d)} ${wdShort(d)}</option>`).join('')}</select></div>
+      <div class="fld full" data-for="hotel"><label>In the calendar</label><select id="f-opt"><option value="0" ${!defOpt ? 'selected' : ''}>Yes, this is the hotel for the city</option><option value="1" ${defOpt ? 'selected' : ''}>No, keep it as an option in the card bank</option></select></div>
+      <div class="fld" data-for="hotel"><label>Check-in time</label><input id="f-cin" type="time" value="${esc(c.cin || '14:00')}"></div>
+      <div class="fld" data-for="hotel"><label>Check-out time</label><input id="f-cout" type="time" value="${esc(c.cout || '12:00')}"></div>
+
+      <div class="fld full"><label>Fee</label><div class="fee">
+        <input id="f-amt" type="number" min="0" step="any" value="${c.fee.amount || ''}" placeholder="0">
+        <select id="f-cur">${CUR.map(x => `<option ${x === c.fee.cur ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        <select id="f-basis"><option value="pp" ${c.fee.basis === 'pp' ? 'selected' : ''}>per person</option><option value="total" ${c.fee.basis === 'total' ? 'selected' : ''}>total for the group</option><option value="night" ${c.fee.basis === 'night' ? 'selected' : ''} data-for="hotel">per night (whole stay for the group)</option></select>
+      </div></div>
+      <div class="fld full" data-for="flight transport activity restaurant"><label>Scheduled on</label><select id="f-day"><option value="">Not scheduled (card bank)</option>${DAYS.map(d => `<option value="${d}" ${d === c.day ? 'selected' : ''}>${fmtDate(d)} ${wdShort(d)}</option>`).join('')}</select></div>
+      <div class="fld"><label>Status</label><select id="f-status"><option value="">No status</option>${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${c.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
+      <div class="fld"><label>Paid by</label><select id="f-payer"><option value="">Not set</option>${S.travelers.map((n, i) => `<option value="${i}" ${c.payer === i ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+      <div class="fld" data-for="activity restaurant transport"><label>Bundle (often done together)</label><select id="f-group"><option value="">None</option>${(S.groups || []).map(g => `<option value="${g.id}" ${c.group === g.id ? 'selected' : ''}>${esc(g.title)} (${esc(city(g.city).name)})</option>`).join('')}</select></div>
+      <div class="fld" data-for="activity restaurant transport"><label>or start a new bundle</label><input id="f-newgroup" placeholder="e.g. Old Town day"></div>
+      <div class="fld full"><label>Notes</label><input id="f-notes" value="${esc(c.notes)}"></div>
+      <div class="fld full" data-for="activity restaurant transport"><label>Program summary (shown as an expandable section on the card)</label><textarea id="f-prog">${esc(c.program)}</textarea></div>
+    </div>
+    <div class="acts">
+      <button class="btn primary" data-act="save">Save card</button>
+      <button class="btn" data-act="close">Cancel</button>
+      <div class="spacer"></div>
+      ${id ? '<button class="btn" data-act="dup">Duplicate</button><button class="btn danger" data-act="del">Delete</button>' : ''}
+    </div></div>`;
+  applyType();
+  $('f-type').onchange = () => { applyType(true); };
+  $('f-link').onchange = () => { if (!$('f-title').value.trim()) $('f-title').value = slugTitle($('f-link').value); };
+}
+function applyType(changed) {
+  const t = $('f-type').value, b = $('f-basis');
+  document.querySelectorAll('#modal [data-for]').forEach(el => {
+    const show = el.dataset.for.split(' ').includes(t);
+    if (el.tagName === 'OPTION') el.disabled = !show; else el.hidden = !show;
+  });
+  if (changed) { if (t === 'hotel' && b.value === 'pp') b.value = 'total'; if (t !== 'hotel' && b.value === 'night') b.value = 'pp'; }
+}
+function saveCard() {
+  const g = id => $(id), c = M.card;
+  c.type = g('f-type').value; c.city = g('f-city').value; c.link = g('f-link').value.trim();
+  c.title = g('f-title').value.trim() || slugTitle(c.link) || 'Untitled';
+  c.from = g('f-from').value.trim(); c.to = g('f-to').value.trim();
+  c.time = g('f-time').value; c.dur = Math.round((parseFloat(g('f-dur').value) || 0) * 60);
+  c.nightsOv = Math.max(0, parseInt(g('f-nights').value) || 0) || null; c.inDay = g('f-inday').value || null;
+  c.pax = [...document.querySelectorAll('input[name=pax]:checked')].map(x => +x.value);
+  if (!c.pax.length) c.pax = [...ALL];
+  c.fee = {amount:parseFloat(g('f-amt').value) || 0, cur:g('f-cur').value, basis:g('f-basis').value};
+  c.day = g('f-day').value || null;
+  c.notes = g('f-notes').value.trim(); c.program = g('f-prog').value;
+  { let gid = g('f-group').value; const ng = g('f-newgroup').value.trim();
+    if (ng) { gid = uid(); (S.groups = S.groups || []).push({id:gid, city:c.city, title:ng}); }
+    if (gid !== (c.group || '')) { c.group = gid; c.gi = gid ? S.cards.filter(x => x.group === gid && x.id !== c.id).length : 0; } }
+  c.img = g('f-img').value.trim(); c.place = g('f-place').value.trim(); c.status = g('f-status').value || null; c.payer = g('f-payer').value === '' ? null : +g('f-payer').value;
+  if (c.type === 'hotel') {
+    c.opt = g('f-opt').value === '1';
+    if (!c.opt) S.cards.forEach(x => { if (x.type === 'hotel' && x.city === c.city && x.id !== c.id) x.opt = true; });
+  }
+  c.cin = g('f-cin').value || '14:00'; c.cout = g('f-cout').value || '12:00';
+  if (M.isNew) S.cards.push(c); else S.cards[S.cards.findIndex(x => x.id === c.id)] = c;
+  closeModal(); commit();
+}
+function closeModal() { $('modal').hidden = true; $('modal').innerHTML = ''; M = null; if (needRender) render(); }
+
+/* ---------- settings modal ---------- */
+function openSettings() {
+  M = {settings:true};
+  $('modal').hidden = false;
+  $('modal').innerHTML = `<div class="dlg" data-stop>
+    <h3>Settings</h3>
+    <div class="sechead">Travelers</div>
+    ${S.travelers.map((n, i) => `<div class="fld" style="margin-bottom:6px"><input data-trav="${i}" value="${esc(n)}"></div>`).join('')}
+    <div class="sechead">Exchange rates (1 AED =)</div>
+    <div class="rates">${CUR.map(c => `<div class="fld"><label>${c}</label><input data-rate="${c}" type="number" step="any" min="0" value="${S.settings.rates[c]}" ${c === 'AED' ? 'disabled' : ''}></div>`).join('')}</div>
+    <div class="hintline" style="color:var(--mute);font-size:11.5px;margin-top:4px">Starting values are approximate. Update them to today's rates.</div>
+    <div class="sechead">Cities</div>
+    <div id="cityrows">${S.cities.map(cityRow).join('')}</div>
+    <button class="btn sm" data-act="addcity">+ Add city</button>
+    <div class="acts"><button class="btn primary" data-act="savesettings">Save settings</button><button class="btn" data-act="close">Cancel</button></div></div>`;
+}
+const cityRow = c => `<div class="row" data-cityrow="${c.id}"><input data-cname value="${esc(c.name)}"><input data-ccolor type="color" value="${c.color}"><button class="btn xs" data-act="delcity" title="Delete city">✕</button></div>`;
+function saveSettings() {
+  document.querySelectorAll('[data-trav]').forEach(i => S.travelers[+i.dataset.trav] = i.value.trim() || 'Traveler ' + (+i.dataset.trav + 1));
+  document.querySelectorAll('[data-rate]').forEach(i => { const v = parseFloat(i.value); if (v > 0) S.settings.rates[i.dataset.rate] = v; });
+  const rows = [...document.querySelectorAll('[data-cityrow]')];
+  const old = S.cities.map(c => c.id);
+  S.cities = rows.map(r => {
+    let id = r.dataset.cityrow; const name = r.querySelector('[data-cname]').value.trim() || 'City';
+    if (id.startsWith('new')) id = 'c' + Math.random().toString(36).slice(2, 7);
+    return {id, name, color:r.querySelector('[data-ccolor]').value};
+  });
+  if (!S.cities.length) S.cities = [{id:'c1', name:'City', color:'#fae5a5'}];
+  const ids = S.cities.map(c => c.id);
+  DAYS.forEach(d => { if (!ids.includes(S.dayCity[d])) S.dayCity[d] = ids[0]; });
+  S.cards.forEach(c => { if (c.city !== 'gen' && !ids.includes(c.city)) c.city = 'gen'; });
+  closeModal(); commit();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  if (a) { act(a.dataset.act, a.dataset, a); return; }
+  if (e.target.classList.contains('modal')) { closeModal(); return; }
+  const el = e.target.closest('#app [data-card]');
+  if (el && !e.target.closest('a,details,button,select,input')) openCard(el.dataset.card);
+});
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3500); }
+function act(name, d, el) {
+  if (name === 'addexp') { if (ME == null) { showWho(); return; } openExpense(null); return; }
+  if (name === 'editexp') { openExpense(d.id); return; }
+  if (name === 'saveexp') { saveExpense(); return; }
+  if (name === 'delexp') {
+    if (!M.confirmDel) { M.confirmDel = true; el.textContent = 'Click again to delete'; return; }
+    S.expenses = S.expenses.filter(x => x.id !== M.exp.id); closeModal(); commit(); return;
+  }
+  if (name === 'splitall') { document.querySelectorAll('input[name=split]').forEach(x => x.checked = true); return; }
+  if (name === 'splitme') { const p = $('e-payer').value; document.querySelectorAll('input[name=split]').forEach(x => x.checked = x.value === p); return; }
+  if (name === 'history') { el.closest('details') && el.closest('details').removeAttribute('open'); openHistory(); return; }
+  if (name === 'undo') { undoChange(d.k); return; }
+  if (name === 'whoami') { showWho(); return; }
+  if (name === 'iam') {
+    ME = +d.i; lsSet(ME_KEY, ME); B.setMe(ME).catch(() => {});
+    if (!subscribed) { render(); scrollToday(); flush(); subscribeOnce(); } else render();
+    return;
+  }
+  if (name === 'signout') {
+    if (!el.dataset.sure) { el.dataset.sure = '1'; el.textContent = 'Click again to sign out'; return; }
+    B.signOut().finally(() => { [CACHE_KEY, OUTBOX_KEY, ME_KEY].forEach(k => localStorage.removeItem(k)); location.reload(); }); return;
+  }
+  if (name === 'basis') { S.settings.basis = d.v; commit(); }
+  else if (name === 'add') openCard(null, {type:d.type, city:d.city || 'gen', fee:{amount:0, cur:S.settings.display, basis:d.type === 'hotel' ? 'total' : 'pp'}});
+  else if (name === 'save') saveCard();
+  else if (name === 'close') closeModal();
+  else if (name === 'dup') { const c = JSON.parse(JSON.stringify(M.card)); c.id = uid(); c.title += ' (copy)'; c.day = null; S.cards.push(c); closeModal(); commit(); }
+  else if (name === 'del') {
+    if (!M.confirmDel) { M.confirmDel = true; el.textContent = 'Click again to delete'; return; }
+    S.cards = S.cards.filter(c => c.id !== M.card.id); closeModal(); commit();
+  }
+  else if (name === 'ni' || name === 'nd') {
+    const c = card(d.id), max = 10 - DAYS.indexOf(c.day);
+    c.nights = Math.min(max, Math.max(1, (c.nights || 1) + (name === 'ni' ? 1 : -1))); commit();
+  }
+  else if (name === 'settings') openSettings();
+  else if (name === 'savesettings') saveSettings();
+  else if (name === 'addcity') $('cityrows').insertAdjacentHTML('beforeend', cityRow({id:'new' + Date.now(), name:'New city', color:'#dfe3ea'}));
+  else if (name === 'delcity') { if (document.querySelectorAll('[data-cityrow]').length > 1) el.closest('[data-cityrow]').remove(); }
+  else if (name === 'cycle') { const c = card(d.id); c.status = SORDER[(SORDER.indexOf(c.status || null) + 1) % SORDER.length]; commit(); }
+  else if (name === 'usehotel') {
+    const c = card(d.id);
+    S.cards.forEach(x => { if (x.type === 'hotel' && x.city === c.city) x.opt = x.id !== c.id; });
+    commit();
+  }
+  else if (name === 'exportmap') exportMapCsv();
+  else if (name === 'export') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(Object.assign({}, S, {settings:{rates:S.settings.rates}, layers:undefined}), null, 2)], {type:'application/json'}));
+    a.download = 'thailand-trip-plan-' + todayISO() + '.json'; a.click();
+  }
+  else if (name === 'import') $('imp').click();
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.ctl === 'dayw') {
+    S.settings.dayw = +t.value; document.querySelector('.calwrap>.cal').style.setProperty('--dayw', t.value + 'px');
+    savePrefs();
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.ctl === 'hh') { S.settings.hh = +t.value; commit(); return; }
+  if (t.dataset.ctl === 'count') { S.settings.count = t.value; commit(); return; }
+  if (t.dataset.ctl === 'display') { S.settings.display = t.value; commit(); }
+  else if (t.dataset.ctl === 'layer') { S.layers[t.dataset.k] = t.checked; commit(); }
+  else if (t.dataset.ctl === 'daycity') { S.dayCity[t.dataset.day] = t.value; commit(); }
+  else if (t.id === 'imp' && t.files[0]) {
+    const r = new FileReader();
+    r.onload = () => { let s; try { s = JSON.parse(r.result); importPlan(s); } catch { toast('That file is not a trip plan export.'); return; } READY = true; commit(); toast('Plan loaded: ' + s.cards.length + ' cards.'); start(); };
+    r.readAsText(t.files[0]); t.value = '';
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) closeModal(); });
+
+/* drag and drop */
+let dragId = null, dragCio = null, dragGroup = null, grabY = 0;
+const clearOver = () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+function zoneFor(e) { return e.target.closest && e.target.closest('[data-dropday],[data-dropflight],[data-hotelrow],[data-tray]'); }
+function zoneOK(z, c) {
+  if (z.hasAttribute('data-hotelrow')) return c.type === 'hotel';
+  if (z.hasAttribute('data-dropflight')) return c.type === 'flight';
+  if (z.hasAttribute('data-dropday')) return c.type !== 'hotel';
+  return true;
+}
+document.addEventListener('dragstart', e => {
+  const mk0 = e.target.closest && e.target.closest('[data-cio]');
+  if (mk0) { dragCio = mk0.dataset.cio; grabY = 0; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragCio); return; }
+  const el = e.target.closest && e.target.closest('[data-card]');
+  if (!el) {
+    const gb = e.target.closest && e.target.closest('[data-groupdrag]');
+    if (gb) { dragGroup = gb.dataset.groupdrag; grabY = 0; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragGroup); }
+    return;
+  }
+  dragId = el.dataset.card; grabY = e.clientY - el.getBoundingClientRect().top; if (!el.classList.contains('ev')) grabY = Math.min(grabY, 12);
+  e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId);
+  setTimeout(() => el.classList.add('dragging'), 0);
+});
+document.addEventListener('dragend', () => { dragId = null; dragCio = null; dragGroup = null; clearOver(); document.querySelectorAll('.dragging').forEach(x => x.classList.remove('dragging')); if (needRender) render(); });
+document.addEventListener('dragover', e => {
+  if (dragGroup) {
+    const z = zoneFor(e);
+    if (z && (z.hasAttribute('data-dropday') || z.hasAttribute('data-tray'))) { e.preventDefault(); clearOver(); z.classList.add('over'); }
+    return;
+  }
+  if (dragCio) {
+    const g = e.target.closest && e.target.closest('[data-grid]');
+    if (g && g.dataset.dropday === cioDay(dragCio)) { e.preventDefault(); clearOver(); g.classList.add('over'); }
+    return;
+  }
+  if (!dragId) return; const z = zoneFor(e); if (!z || !zoneOK(z, card(dragId))) return;
+  e.preventDefault(); clearOver(); z.classList.add('over');
+});
+document.addEventListener('drop', e => {
+  if (dragGroup) {
+    const z = zoneFor(e), ms = S.cards.filter(c => c.group === dragGroup).sort((a, b) => (a.gi || 0) - (b.gi || 0));
+    if (z && z.hasAttribute('data-dropday')) {
+      e.preventDefault();
+      let t = z.hasAttribute('data-grid') ? toMin(timeFromY(z, e)) : null;
+      ms.forEach(c => { c.day = z.dataset.dropday; if (t !== null) { c.time = String(Math.floor(Math.min(t, 1425) / 60)).padStart(2, '0') + ':' + String(Math.min(t, 1425) % 60).padStart(2, '0'); t += (+c.dur || 60) + 15; } });
+      dragGroup = null; commit();
+    } else if (z && z.hasAttribute('data-tray')) { e.preventDefault(); ms.forEach(c => c.day = null); dragGroup = null; commit(); }
+    return;
+  }
+  if (dragCio) {
+    const g = e.target.closest && e.target.closest('[data-grid]');
+    if (g && g.dataset.dropday === cioDay(dragCio)) {
+      e.preventDefault(); const [id, kind] = dragCio.split(':'), c = card(id);
+      c[kind === 'in' ? 'cin' : 'cout'] = timeFromY(g, e); dragCio = null; commit();
+    }
+    return;
+  }
+  if (!dragId) return; const z = zoneFor(e); if (!z) return;
+  const c = card(dragId); if (!c || !zoneOK(z, c)) return;
+  e.preventDefault();
+  if (z.hasAttribute('data-hotelrow')) {
+    const r = z.getBoundingClientRect();
+    const idx = Math.min(9, Math.max(0, Math.floor((e.clientX - r.left) / (r.width / 11))));
+    const wasScheduled = !!c.day;
+    c.day = DAYS[idx];
+    if (!wasScheduled) { // default stay = remaining nights in that city
+      const cid = S.dayCity[DAYS[idx]]; let n = 0;
+      while (idx + n < 10 && S.dayCity[DAYS[idx + n]] === cid) n++;
+      c.nights = Math.max(1, n);
+    }
+    c.nights = Math.min(c.nights || 1, 10 - idx);
+  } else if (z.hasAttribute('data-dropflight')) {
+    c.day = z.dataset.dropflight;
+  } else if (z.hasAttribute('data-dropday')) {
+    c.day = z.dataset.dropday;
+    if (z.hasAttribute('data-grid')) {
+      c.time = timeFromY(z, e);
+      if (!c.dur && c.type !== 'flight') c.dur = 60;
+    } else c.time = '';
+  } else {
+    c.day = null; c.city = z.dataset.tray;
+  }
+  dragId = null; commit();
+});
+
+/* ---------- expenses ---------- */
+const todayISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const expAED = e => (+e.amount || 0) / (S.settings.rates[e.cur] || 1);
+const fmtCur = (v, cur) => cur + ' ' + (+v || 0).toLocaleString('en', {maximumFractionDigits:2});
+const nameOf = i => esc(S.travelers[i] || '?');
+function openExpense(id) {
+  const e = id ? JSON.parse(JSON.stringify(S.expenses.find(x => x.id === id))) : {
+    id:uid(), date:DAYS.includes(todayISO()) ? todayISO() : '', title:'', amount:'', cur:lsGet('trip-lastcur', 'THB'),
+    payer:ME, split:S.travelers.map((_, i) => i), cat:'food', note:''
+  };
+  M = {exp:e, isNew:!id};
+  $('modal').hidden = false;
+  $('modal').innerHTML = `<div class="dlg" data-stop>
+    <h3>${id ? 'Edit expense' : 'Log expense'}</h3>
+    <div class="grid2">
+      <div class="fld full"><label>What was it?</label><input id="e-title" value="${esc(e.title)}" placeholder="e.g. Taxi to the pier, dinner in Rawai">
+        <div class="hintline">Tip: tap the microphone on your phone keyboard to speak instead of typing.</div></div>
+      <div class="fld"><label>Amount</label><input id="e-amt" type="number" inputmode="decimal" min="0" step="any" value="${esc(e.amount)}" placeholder="0"></div>
+      <div class="fld"><label>Currency</label><select id="e-cur">${CUR.map(x => `<option ${x === e.cur ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="fld"><label>Paid by</label><select id="e-payer"><option value="">Choose</option>${S.travelers.map((n, i) => `<option value="${i}" ${e.payer === i ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+      <div class="fld"><label>Day</label><select id="e-date"><option value="">Before the trip</option>${DAYS.map(d => `<option value="${d}" ${d === e.date ? 'selected' : ''}>${fmtDate(d)} ${wdShort(d)}</option>`).join('')}</select></div>
+      <div class="fld full"><label>Split equally between</label><div class="checks">${S.travelers.map((n, i) => `<label><input type="checkbox" name="split" value="${i}" ${e.split.includes(i) ? 'checked' : ''}> ${esc(n)}</label>`).join('')}
+        <button class="btn xs" data-act="splitall" type="button">Everyone</button><button class="btn xs" data-act="splitme" type="button">Only the payer</button></div></div>
+      <div class="fld"><label>Category</label><select id="e-cat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === e.cat ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div class="fld"><label>Note (optional)</label><input id="e-note" value="${esc(e.note || '')}"></div>
+    </div>
+    <div class="acts"><button class="btn primary" data-act="saveexp">Save expense</button><button class="btn" data-act="close">Cancel</button>
+      <div class="spacer"></div>${id ? '<button class="btn danger" data-act="delexp">Delete</button>' : ''}</div></div>`;
+  if (!id) setTimeout(() => $('e-title') && $('e-title').focus(), 50);
+}
+function saveExpense() {
+  const e = M.exp, amt = parseFloat($('e-amt').value), payer = $('e-payer').value;
+  const split = [...document.querySelectorAll('input[name=split]:checked')].map(x => +x.value);
+  if (!(amt > 0)) { toast('Enter the amount.'); $('e-amt').focus(); return; }
+  if (payer === '') { toast('Choose who paid.'); return; }
+  if (!split.length) { toast('Tick at least one person to split with.'); return; }
+  Object.assign(e, {title:$('e-title').value.trim() || CATS[$('e-cat').value].replace(/^\S+\s/, ''), amount:amt, cur:$('e-cur').value, payer:+payer, split,
+    date:$('e-date').value, cat:$('e-cat').value, note:$('e-note').value.trim()});
+  if (M.isNew) { e.by = ME; e.at = new Date().toISOString(); S.expenses.push(e); } else S.expenses[S.expenses.findIndex(x => x.id === e.id)] = e;
+  lsSet('trip-lastcur', e.cur);
+  closeModal(); commit(); toast('Expense saved.');
+}
+function expensesHTML() {
+  const ex = S.expenses.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || '').localeCompare(a.at || ''));
+  const tot = ex.reduce((a, e) => a + expAED(e), 0), byCat = {};
+  ex.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + expAED(e));
+  let h = `<div class="owes" id="expenses"><div class="exhead"><h2>Expenses</h2><button class="btn primary sm" data-act="addexp">+ Log expense</button></div>`;
+  if (!ex.length) return h + `<div class="hint" style="text-align:left">Nothing logged yet. Log what you spend on the trip (meals, taxis, tickets) and the app works out who owes whom. For planned bookings, set "Paid by" on the card instead.</div></div>`;
+  h += `<div class="exsum">Total <b>${money(tot)}</b> · ${Object.entries(byCat).map(([k, v]) => `${CATS[k] || k} <b>${money(v)}</b>`).join(' · ')}</div><div class="exlist">`;
+  let last = null;
+  ex.forEach(e => {
+    const d = e.date || '';
+    if (d !== last) { h += `<div class="exday">${d ? fmtDate(d) + ' ' + wdShort(d) : 'Before the trip'}</div>`; last = d; }
+    const split = e.split.length === S.travelers.length ? 'everyone' : e.split.map(nameOf).join(', ');
+    h += `<div class="exrow" data-act="editexp" data-id="${e.id}"><span class="exic">${(CATS[e.cat] || '•').split(' ')[0]}</span>
+      <span class="ext"><b>${esc(e.title)}</b><span>${nameOf(e.payer)} paid · split: ${split}${e.note ? ' · ' + esc(e.note) : ''}</span></span>
+      <span class="exa"><b>${esc(fmtCur(e.amount, e.cur))}</b>${e.cur !== S.settings.display ? `<span>${money(expAED(e))}</span>` : ''}</span></div>`;
+  });
+  return h + '</div></div>';
+}
+// Money actually paid (cards with "Paid by" + logged expenses), netted into the fewest transfers.
+function settleUp() {
+  const net = S.travelers.map(() => 0);
+  const add = (total, payer, split) => { if (!total || payer == null || !net.length || !split.length) return; net[payer] += total; split.forEach(i => { if (i < net.length) net[i] -= total / split.length; }); };
+  S.cards.filter(c => c.payer != null && c.status !== 'cancelled').forEach(c => add(costAED(c), c.payer, paxList(c)));
+  S.expenses.forEach(e => add(expAED(e), e.payer, e.split));
+  const cr = net.map((v, i) => ({i, v})).filter(x => x.v > 0.01).sort((a, b) => b.v - a.v);
+  const db = net.map((v, i) => ({i, v:-v})).filter(x => x.v > 0.01).sort((a, b) => b.v - a.v);
+  const tr = [];
+  while (cr.length && db.length) {
+    const a = db[0], b = cr[0], x = Math.min(a.v, b.v);
+    tr.push({from:a.i, to:b.i, aed:x}); a.v -= x; b.v -= x;
+    if (a.v < 0.01) db.shift(); if (b.v < 0.01) cr.shift();
+  }
+  return tr;
+}
+function settleHTML() {
+  const tr = settleUp();
+  return `<div class="owes"><h2>Settle up</h2><div class="it" style="color:var(--mute);font-size:12px;margin-top:2px">Based on money already paid: cards with "Paid by" set, plus logged expenses.</div>
+    ${tr.length ? `<ul class="settle">${tr.map(t => `<li><b>${nameOf(t.from)}</b> pays <b>${nameOf(t.to)}</b> ${money(t.aed)}</li>`).join('')}</ul>` : '<div class="hint" style="text-align:left">All even. Nobody owes anything yet.</div>'}</div>`;
+}
+
+/* ---------- change history ---------- */
+async function openHistory() {
+  M = {history:true};
+  $('modal').hidden = false;
+  $('modal').innerHTML = `<div class="dlg" data-stop><h3>Change history</h3><div id="histbody" class="hint">Loading…</div><div class="acts"><button class="btn" data-act="close">Close</button></div></div>`;
+  let rows;
+  try { rows = await B.log(150); try { members = await B.members(); } catch {} }
+  catch (e) { if ($('histbody')) $('histbody').textContent = 'Could not load the history. Check your connection.'; return; }
+  if (!M || !M.history) return;
+  M.rows = rows;
+  const who = u => { const m = members.find(x => x.user_id === u); return m && m.traveler != null ? nameOf(m.traveler) : 'Someone'; };
+  const label = r => {
+    const d = r.after || r.before || {};
+    if (r.kind === 'card') return `card “${esc(d.title || '')}”`;
+    if (r.kind === 'expense') return `expense “${esc(d.title || '')}” (${esc(fmtCur(d.amount, d.cur))})`;
+    return {travelers:'traveler names', cities:'cities', dayCity:'which city each day is in', groups:'bundles', rates:'exchange rates'}[r.id] || r.id;
+  };
+  const verb = {insert:'added', update:'changed', delete:'deleted'};
+  $('histbody').className = 'hist';
+  $('histbody').innerHTML = rows.length ? rows.map((r, k) => `<div class="hrow"><span class="hwhen">${new Date(r.at).toLocaleString('en-GB', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'})}</span>
+    <span class="hwhat"><b>${who(r.user_id)}</b> ${verb[r.op]} ${label(r)}</span><button class="btn xs" data-act="undo" data-k="${k}" title="Put this back the way it was before this change">Undo</button></div>`).join('') : 'No changes yet.';
+}
+function undoChange(k) {
+  const r = M && M.rows && M.rows[+k]; if (!r) return;
+  if (r.kind === 'meta' && r.before == null) { toast('That was the first version, nothing to go back to.'); return; }
+  applyItem(r.kind, r.id, r.before);
+  closeModal(); commit(); toast('Undone.');
+}
+
+/* ---------- joining ---------- */
+function showJoin(msg) {
+  READY = false;
+  $('app').innerHTML = `<div class="join"><h1>Thailand trip planner</h1><p>Enter the group code to open the trip.</p>
+    <form id="joinf"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Group code" aria-label="Group code"><button class="btn primary" type="submit">Open</button></form>
+    <div class="jmsg">${esc(msg || '')}</div></div>`;
+  $('joinf').onsubmit = async ev => {
+    ev.preventDefault(); const pin = $('pin').value.trim(); if (!pin) return;
+    const btn = ev.target.querySelector('button'); btn.disabled = true; document.querySelector('.jmsg').textContent = 'Checking…';
+    try {
+      if (!(await B.session())) await B.signIn();
+      const r = await B.join(pin);
+      if (r === 'ok') return start();
+      document.querySelector('.jmsg').textContent = r === 'locked' ? 'Too many wrong tries. Wait an hour and try again.' : 'That code is not right.';
+    } catch (e) {
+      document.querySelector('.jmsg').textContent = isNetErr(e) ? 'No connection. Try again when you are online.' : 'Could not sign in: ' + (e.message || e);
+    }
+    btn.disabled = false;
+  };
+}
+function showWho() {
+  $('app').innerHTML = `<div class="join"><h1>Who are you?</h1><p>Changes and expenses you add are saved under this name. You can change it later.</p>
+    <div class="who">${S.travelers.map((n, i) => `<button class="btn" data-act="iam" data-i="${i}">${esc(n)}</button>`).join('')}</div></div>`;
+}
+function showImport() {
+  $('app').innerHTML = `<div class="join"><h1>Set up the trip</h1><p>The shared plan is empty. Choose the plan file (.json) to load it. You only do this once.</p>
+    <button class="btn primary" data-act="import">Choose plan file</button></div>`;
+}
+async function start() {
+  READY = true; lastPull = Date.now();
+  try { await pull(); }
+  catch (e) { if (!isNetErr(e) || !loadCache()) { READY = false; return showJoin(isNetErr(e) ? 'No connection.' : ''); } }
+  if (!S.travelers.length) return showImport();
+  const mine = members.find(m => m.user_id === B.uid());
+  if (mine && mine.traveler != null) { ME = mine.traveler; lsSet(ME_KEY, ME); }
+  if (ME == null) return showWho();
+  render(); scrollToday(); flush(); subscribeOnce();
+}
+let subscribed = false;
+function subscribeOnce() {
+  if (subscribed) return; subscribed = true;
+  B.subscribe(onRemote, s => { if (s === 'SUBSCRIBED') { lastPull = 0; refresh(); } });
+}
+function importPlan(s) {
+  if (!s || !Array.isArray(s.cards)) throw new Error('not a plan');
+  if (Array.isArray(s.travelers) && s.travelers.length) S.travelers = s.travelers;
+  if (Array.isArray(s.cities) && s.cities.length) S.cities = s.cities;
+  if (s.dayCity) S.dayCity = Object.assign({}, S.dayCity, s.dayCity);
+  if (Array.isArray(s.groups)) s.groups.forEach(g => { if (!S.groups.find(x => x.id === g.id)) S.groups.push(g); });
+  if (s.settings && s.settings.rates) S.settings.rates = Object.assign({}, S.settings.rates, s.settings.rates);
+  s.cards.forEach(c => { fixCard(c); const i = S.cards.findIndex(x => x.id === c.id); if (i >= 0) S.cards[i] = c; else S.cards.push(c); });
+  (s.expenses || []).forEach(e => { if (!S.expenses.find(x => x.id === e.id)) S.expenses.push(e); });
+  S.settings.pax = S.travelers.length || 5;
+}
+function scrollToday() {
+  const i = DAYS.indexOf(todayISO()), w = document.querySelector('.calwrap');
+  if (i > 0 && w) w.scrollLeft = 80 + i * S.settings.dayw - 20;
+}
+
+window.addEventListener('online', () => { setStatus(); lastPull = 0; refresh(); });
+window.addEventListener('offline', setStatus);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+(async function boot() {
+  let sess = null;
+  try { sess = await B.session(); } catch {}
+  if (!sess) return showJoin();
+  if (loadCache() && ME != null) { READY = true; render(); setStatus(); } // show the saved copy straight away
+  try { if (!(await B.isMember())) return showJoin(); }
+  catch (e) { if (isNetErr(e) && S.travelers.length) { READY = true; setStatus(); return; } }
+  start();
+})();
+
+</script>
+</body>
+</html>
