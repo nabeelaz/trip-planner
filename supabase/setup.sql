@@ -128,6 +128,10 @@ drop policy if exists log_read on public.trip_log;
 create policy log_read on public.trip_log for select to authenticated using (public.is_trip_member());
 -- trip_secret and trip_join_attempts have no policies, so nobody can read them through the app.
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.trip_items to authenticated;
+grant select, update on public.trip_members to authenticated;
+grant select on public.trip_log to authenticated;
 revoke all on public.trip_secret, public.trip_join_attempts from anon, authenticated;
 revoke all on public.trip_items, public.trip_members, public.trip_log from anon;
 revoke execute on function public.join_trip(text) from public, anon;

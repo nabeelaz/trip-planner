@@ -1198,7 +1198,7 @@ function showImport() {
 async function start() {
   READY = true; lastPull = Date.now();
   try { await pull(); }
-  catch (e) { if (!isNetErr(e) || !loadCache()) { READY = false; return showJoin(isNetErr(e) ? 'No connection.' : ''); } }
+  catch (e) { if (!isNetErr(e) || !loadCache()) { READY = false; console.error(e); return showJoin(isNetErr(e) ? 'No connection.' : 'Code accepted, but the trip could not be loaded: ' + (e.message || e)); } }
   if (!S.travelers.length) return showImport();
   const mine = members.find(m => m.user_id === B.uid());
   if (mine && mine.traveler != null) { ME = mine.traveler; lsSet(ME_KEY, ME); }
