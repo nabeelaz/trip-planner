@@ -1,5 +1,5 @@
 // Keeps a copy of the app on the phone so it opens without signal. Always tries the network first, so updates arrive.
-const CACHE = 'trip-app-v18b';
+const CACHE = 'trip-app-v18c';
 const FILES = ['./', './index.html', './vendor/supabase.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {

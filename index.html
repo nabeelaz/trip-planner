@@ -1148,7 +1148,7 @@ async function openHistory() {
   catch (e) { if ($('histbody')) $('histbody').textContent = 'Could not load the history. Check your connection.'; return; }
   if (!M || !M.history) return;
   M.rows = rows;
-  const who = u => { const m = members.find(x => x.user_id === u); return m && m.traveler != null ? nameOf(m.traveler) : 'Someone'; };
+  const who = u => { if (!u) return 'Claude'; const m = members.find(x => x.user_id === u); return m && m.traveler != null ? nameOf(m.traveler) : 'Someone'; };
   const label = r => {
     const d = r.after || r.before || {};
     if (r.kind === 'card') return `card “${esc(d.title || '')}”`;

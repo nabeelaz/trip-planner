@@ -136,6 +136,7 @@ revoke all on public.trip_secret, public.trip_join_attempts from anon, authentic
 revoke all on public.trip_items, public.trip_members, public.trip_log from anon;
 revoke execute on function public.join_trip(text) from public, anon;
 grant execute on function public.join_trip(text) to authenticated;
+revoke execute on function public.trip_log_change(), public.trip_touch() from public, anon, authenticated;
 revoke execute on function public.is_trip_member() from public, anon;
 grant execute on function public.is_trip_member() to authenticated;
 
